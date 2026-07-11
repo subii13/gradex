@@ -1,13 +1,19 @@
+import { motion } from 'framer-motion'
 import type { Subject } from '../../types/academic'
 import { GRADE_POINTS } from '../../lib/gradePoints'
 
 interface SubjectTableProps {
   subjects: Subject[]
+  onDelete: (subjectId: string) => void
 }
 
-export function SubjectTable({ subjects }: SubjectTableProps) {
+export function SubjectTable({ subjects, onDelete }: SubjectTableProps) {
   return (
-    <div className="rounded-xl border border-paper-grid/20 dark:border-blueprint-grid/20 p-4">
+    <motion.div
+      className="rounded-xl border border-paper-grid/20 dark:border-blueprint-grid/20 p-4"
+      whileHover={{ y: -4, scale: 1.01 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+    >
       <h2 className="mb-4 text-lg font-semibold font-sans text-paper-text dark:text-blueprint-text">
         Subjects
       </h2>
@@ -24,6 +30,7 @@ export function SubjectTable({ subjects }: SubjectTableProps) {
               <th className="py-2">Credits</th>
               <th className="py-2">Grade</th>
               <th className="py-2">Points</th>
+              <th className="py-2"></th>
             </tr>
           </thead>
           <tbody>
@@ -39,11 +46,19 @@ export function SubjectTable({ subjects }: SubjectTableProps) {
                 <td className="py-2 text-paper-accent dark:text-blueprint-accent">
                   {subject.credits * GRADE_POINTS[subject.grade]}
                 </td>
+                <td className="py-2">
+                  <button
+                    onClick={() => onDelete(subject.id)}
+                    className="text-red-400/70 hover:text-red-400 font-sans text-xs"
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
-    </div>
+    </motion.div>
   )
 }

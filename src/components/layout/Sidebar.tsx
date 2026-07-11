@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import type { View } from '../../types/academic'
 
 interface SidebarProps {
@@ -20,8 +21,9 @@ export function Sidebar({ active, onNavigate, isDark, onToggleTheme }: SidebarPr
       </h1>
 
       {NAV_ITEMS.map((item) => (
-        <button
+        <motion.button
           key={item.id}
+          whileTap={{ scale: 0.97 }}
           onClick={() => onNavigate(item.id)}
           className={`text-left px-4 py-2 rounded-lg font-sans transition-colors ${
             active === item.id
@@ -30,15 +32,16 @@ export function Sidebar({ active, onNavigate, isDark, onToggleTheme }: SidebarPr
           }`}
         >
           {item.label}
-        </button>
+        </motion.button>
       ))}
 
-      <button
+      <motion.button
+        whileTap={{ scale: 0.97 }}
         onClick={onToggleTheme}
         className="mt-auto text-left px-4 py-2 rounded-lg font-sans text-sm text-paper-text/60 dark:text-blueprint-text/60 hover:bg-paper-grid/10 dark:hover:bg-blueprint-grid/10"
       >
         {isDark ? '☀ Light mode' : '🌙 Dark mode'}
-      </button>
+      </motion.button>
     </aside>
   )
 }

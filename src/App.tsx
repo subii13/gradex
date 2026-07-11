@@ -41,6 +41,14 @@ function App() {
     setSemesters([...otherSemesters, updatedLastSemester])
   }
 
+  function handleDeleteSubject(subjectId: string) {
+    const updatedSemesters = semesters.map((semester) => ({
+      ...semester,
+      subjects: semester.subjects.filter((s) => s.id !== subjectId),
+    }))
+    setSemesters(updatedSemesters)
+  }
+
   return (
     <div className={isDark ? 'dark' : ''}>
       <div className="flex h-screen bg-paper-bg dark:bg-blueprint-bg text-paper-text dark:text-blueprint-text">
@@ -63,7 +71,10 @@ function App() {
           ) : (
             <div className="flex flex-col gap-4">
               <AddSubjectForm onAdd={handleAddSubject} />
-              <SubjectTable subjects={currentSemester?.subjects ?? []} />
+              <SubjectTable
+                subjects={currentSemester?.subjects ?? []}
+                onDelete={handleDeleteSubject}
+              />
             </div>
           )}
         </main>
