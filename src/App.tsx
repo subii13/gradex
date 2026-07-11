@@ -14,11 +14,18 @@ function App() {
     'gradex-semesters',
     []
   )
+  const [selectedSemesterId, setSelectedSemesterId] = useState<string | null>(
+    null
+  )
   const { isDark, toggleTheme } = useTheme()
 
-  const currentSemester = semesters[semesters.length - 1]
-  const currentSGPA = currentSemester
-    ? calculateSGPA(currentSemester.subjects)
+  const viewingSemester = selectedSemesterId
+    ? semesters.find((s) => s.id === selectedSemesterId)
+    : semesters[semesters.length - 1]
+
+  const latestSemester = semesters[semesters.length - 1]
+  const currentSGPA = latestSemester
+    ? calculateSGPA(latestSemester.subjects)
     : 0
   const cgpa = calculateCGPA(semesters)
   const totalCredits = semesters
@@ -26,19 +33,14 @@ function App() {
     .reduce((sum, s) => sum + s.credits, 0)
 
   function handleAddSubject(subject: Subject) {
-    if (semesters.length === 0) {
-      setSemesters([
-        { id: crypto.randomUUID(), number: 1, subjects: [subject] },
-      ])
-      return
-    }
-    const otherSemesters = semesters.slice(0, -1)
-    const lastSemester = semesters[semesters.length - 1]
-    const updatedLastSemester = {
-      ...lastSemester,
-      subjects: [...lastSemester.subjects, subject],
-    }
-    setSemesters([...otherSemesters, updatedLastSemester])
+    if (!viewingSemester) return
+
+    const updatedSemesters = semesters.map((semester) =>
+      semester.id === viewingSemester.id
+        ? { ...semester, subjects: [...semester.subjects, subject] }
+        : semester
+    )
+    setSemesters(updatedSemesters)
   }
 
   function handleDeleteSubject(subjectId: string) {
@@ -47,6 +49,31 @@ function App() {
       subjects: semester.subjects.filter((s) => s.id !== subjectId),
     }))
     setSemesters(updatedSemesters)
+  }
+
+  function handleNewSemester() {
+    if (semesters.length >= 8) return
+
+    const nextNumber = semesters.length + 1
+    const newSemester = {
+      id: crypto.randomUUID(),
+      number: nextNumber,
+      subjects: [],
+    }
+    setSemesters([...semesters, newSemester])
+    setSelectedSemesterId(newSemester.id)
+  }
+
+  function handleDeleteSemester(semesterId: string) {
+    const updatedSemesters = semesters
+      .filter((s) => s.id !== semesterId)
+      .map((s, index) => ({ ...s, number: index + 1 }))
+
+    setSemesters(updatedSemesters)
+
+    if (selectedSemesterId === semesterId) {
+      setSelectedSemesterId(null)
+    }
   }
 
   return (
@@ -70,9 +97,41 @@ function App() {
             </div>
           ) : (
             <div className="flex flex-col gap-4">
+              <div className="flex justify-between items-center">
+                <div className="flex gap-2 flex-wrap">
+                  {semesters.map((sem) => (
+                    <div key={sem.id} className="flex items-center gap-1">
+                      <button
+                        onClick={() => setSelectedSemesterId(sem.id)}
+                        className={`px-3 py-1 rounded-lg font-mono text-sm ${
+                          viewingSemester?.id === sem.id
+                            ? 'bg-paper-accent/20 dark:bg-blueprint-accent/20 text-paper-accent dark:text-blueprint-accent'
+                            : 'text-paper-text/60 dark:text-blueprint-text/60 hover:bg-paper-grid/10 dark:hover:bg-blueprint-grid/10'
+                        }`}
+                      >
+                        Sem {sem.number}
+                      </button>
+                      <button
+                        onClick={() => handleDeleteSemester(sem.id)}
+                        className="text-red-400/50 hover:text-red-400 text-xs px-1"
+                        title={`Delete Semester ${sem.number}`}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={handleNewSemester}
+                  disabled={semesters.length >= 8}
+                  className="bg-paper-accent/20 dark:bg-blueprint-accent/20 text-paper-accent dark:text-blueprint-accent px-4 py-1.5 rounded-lg font-sans text-sm hover:bg-paper-accent/30 dark:hover:bg-blueprint-accent/30 disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  + New Semester
+                </button>
+              </div>
               <AddSubjectForm onAdd={handleAddSubject} />
               <SubjectTable
-                subjects={currentSemester?.subjects ?? []}
+                subjects={viewingSemester?.subjects ?? []}
                 onDelete={handleDeleteSubject}
               />
             </div>
