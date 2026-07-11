@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Sidebar } from './components/layout/Sidebar'
 import { SummaryCard } from './components/dashboard/SummaryCard'
+import { SubjectTable } from './components/dashboard/SubjectTable'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { calculateCGPA, calculateSGPA } from './lib/gradePoints'
 import type { View, Semester } from './types/academic'
@@ -30,7 +31,7 @@ function App() {
             </div>
           </div>
         ) : (
-          <p>Semester</p>
+          <SubjectTable subjects={currentSemester?.subjects ?? []} />
         )}
       </main>
     </div>
