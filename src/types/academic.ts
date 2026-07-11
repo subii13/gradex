@@ -1,3 +1,4 @@
+export type View = 'dashboard' | 'semester'
 export type Grade = 'S' | 'A+' | 'A' | 'B+' | 'B' | 'C' | 'RA'
 
 export interface Subject {
