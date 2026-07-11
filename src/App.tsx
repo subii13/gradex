@@ -4,6 +4,7 @@ import { SummaryCard } from './components/dashboard/SummaryCard'
 import { SubjectTable } from './components/dashboard/SubjectTable'
 import { AddSubjectForm } from './components/dashboard/AddSubjectForm'
 import { useLocalStorage } from './hooks/useLocalStorage'
+import { useTheme } from './hooks/useTheme'
 import { calculateCGPA, calculateSGPA } from './lib/gradePoints'
 import type { View, Semester, Subject } from './types/academic'
 
@@ -13,6 +14,7 @@ function App() {
     'gradex-semesters',
     []
   )
+  const { isDark, toggleTheme } = useTheme()
 
   const currentSemester = semesters[semesters.length - 1]
   const currentSGPA = currentSemester
@@ -26,46 +28,46 @@ function App() {
   function handleAddSubject(subject: Subject) {
     if (semesters.length === 0) {
       setSemesters([
-        {
-          id: crypto.randomUUID(),
-          number: 1,
-          subjects: [subject],
-        },
+        { id: crypto.randomUUID(), number: 1, subjects: [subject] },
       ])
       return
     }
-
     const otherSemesters = semesters.slice(0, -1)
     const lastSemester = semesters[semesters.length - 1]
-
     const updatedLastSemester = {
       ...lastSemester,
       subjects: [...lastSemester.subjects, subject],
     }
-
     setSemesters([...otherSemesters, updatedLastSemester])
   }
 
   return (
-    <div className="flex h-screen bg-blueprint-bg text-blueprint-text">
-      <Sidebar active={active} onNavigate={setActive} />
-      <main className="flex-1 p-8 overflow-y-auto">
-        {active === 'dashboard' ? (
-          <div className="flex flex-col gap-6">
-            <h2 className="text-2xl font-sans">Dashboard</h2>
-            <div className="flex gap-4">
-              <SummaryCard label="Current CGPA" value={cgpa} />
-              <SummaryCard label="Current SGPA" value={currentSGPA} />
-              <SummaryCard label="Credits Earned" value={totalCredits} />
+    <div className={isDark ? 'dark' : ''}>
+      <div className="flex h-screen bg-paper-bg dark:bg-blueprint-bg text-paper-text dark:text-blueprint-text">
+        <Sidebar
+          active={active}
+          onNavigate={setActive}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+        />
+        <main className="flex-1 p-8 overflow-y-auto">
+          {active === 'dashboard' ? (
+            <div className="flex flex-col gap-6">
+              <h2 className="text-2xl font-sans">Dashboard</h2>
+              <div className="flex gap-4">
+                <SummaryCard label="Current CGPA" value={cgpa} />
+                <SummaryCard label="Current SGPA" value={currentSGPA} />
+                <SummaryCard label="Credits Earned" value={totalCredits} />
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-4">
-            <AddSubjectForm onAdd={handleAddSubject} />
-            <SubjectTable subjects={currentSemester?.subjects ?? []} />
-          </div>
-        )}
-      </main>
+          ) : (
+            <div className="flex flex-col gap-4">
+              <AddSubjectForm onAdd={handleAddSubject} />
+              <SubjectTable subjects={currentSemester?.subjects ?? []} />
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   )
 }

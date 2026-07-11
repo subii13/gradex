@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Blueprint (dark mode) */
   --color-blueprint-bg: #081826;

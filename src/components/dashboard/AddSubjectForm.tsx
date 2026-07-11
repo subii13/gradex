@@ -31,57 +31,70 @@ export function AddSubjectForm({ onAdd }: AddSubjectFormProps) {
     setGrade('A')
   }
 
+  const inputClass =
+    'bg-transparent border border-paper-grid/30 dark:border-blueprint-grid/30 rounded px-2 py-1 text-paper-text dark:text-blueprint-text font-mono text-sm'
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex gap-3 items-end mb-6 p-4 rounded-xl border border-blueprint-grid/20"
+      className="flex gap-3 items-end mb-6 p-4 rounded-xl border border-paper-grid/20 dark:border-blueprint-grid/20"
     >
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-blueprint-text/60 font-sans">Code</label>
+        <label className="text-xs text-paper-text/60 dark:text-blueprint-text/60 font-sans">
+          Code
+        </label>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          className="bg-transparent border border-blueprint-grid/30 rounded px-2 py-1 text-blueprint-text font-mono text-sm w-24"
+          className={`${inputClass} w-24`}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-blueprint-text/60 font-sans">Name</label>
+        <label className="text-xs text-paper-text/60 dark:text-blueprint-text/60 font-sans">
+          Name
+        </label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="bg-transparent border border-blueprint-grid/30 rounded px-2 py-1 text-blueprint-text font-sans text-sm w-48"
+          className={`${inputClass} font-sans w-48`}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-blueprint-text/60 font-sans">Credits</label>
+        <label className="text-xs text-paper-text/60 dark:text-blueprint-text/60 font-sans">
+          Credits
+        </label>
         <input
           type="number"
           min={1}
           max={6}
           value={credits}
           onChange={(e) => setCredits(Number(e.target.value))}
-          className="bg-transparent border border-blueprint-grid/30 rounded px-2 py-1 text-blueprint-text font-mono text-sm w-16"
+          className={`${inputClass} w-16`}
         />
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-blueprint-text/60 font-sans">Grade</label>
+        <label className="text-xs text-paper-text/60 dark:text-blueprint-text/60 font-sans">
+          Grade
+        </label>
         <select
           value={grade}
           onChange={(e) => setGrade(e.target.value as Grade)}
-          className="bg-blueprint-bg border border-blueprint-grid/30 rounded px-2 py-1 text-blueprint-text font-mono text-sm"
+          className={`${inputClass} bg-paper-bg dark:bg-blueprint-bg`}
         >
           {GRADES.map((g) => (
-            <option key={g} value={g}>{g}</option>
+            <option key={g} value={g}>
+              {g}
+            </option>
           ))}
         </select>
       </div>
 
       <button
         type="submit"
-        className="bg-blueprint-accent/20 text-blueprint-accent px-4 py-1.5 rounded-lg font-sans text-sm hover:bg-blueprint-accent/30"
+        className="bg-paper-accent/20 dark:bg-blueprint-accent/20 text-paper-accent dark:text-blueprint-accent px-4 py-1.5 rounded-lg font-sans text-sm hover:bg-paper-accent/30 dark:hover:bg-blueprint-accent/30"
       >
         Add Subject
       </button>
