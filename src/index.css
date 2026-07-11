@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  /* Blueprint (dark mode) */
+  --color-blueprint-bg: #081826;
+  --color-blueprint-grid: #3fa9f5;
+  --color-blueprint-text: #e8eef4;
+  --color-blueprint-accent: #f5a623;
+
+  /* Graph Paper (light mode) */
+  --color-paper-bg: #f7f5ef;
+  --color-paper-grid: #0b1f33;
+  --color-paper-text: #0b1f33;
+  --color-paper-accent: #f5a623;
+
+  /* Shared typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+}
