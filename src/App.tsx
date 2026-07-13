@@ -9,6 +9,7 @@ import { calculateCGPA, calculateSGPA } from './lib/gradePoints'
 import type { View, Semester, Subject } from './types/academic'
 import { CGPATrendChart } from './components/dashboard/CGPATrendChart'
 import { GradeDistributionChart } from './components/dashboard/GradeDistributionChart'
+import { WhatIfCalculator } from './components/dashboard/WhatIfCalculator'
 function App() {
   const [active, setActive] = useState<View>('dashboard')
   const [semesters, setSemesters] = useLocalStorage<Semester[]>(
@@ -137,6 +138,12 @@ function App() {
                 subjects={viewingSemester?.subjects ?? []}
                 onDelete={handleDeleteSubject}
               />
+                <AddSubjectForm onAdd={handleAddSubject} />
+<SubjectTable
+  subjects={viewingSemester?.subjects ?? []}
+  onDelete={handleDeleteSubject}
+/>
+<WhatIfCalculator semesters={semesters} viewingSemester={viewingSemester} />
             </div>
           )}
         </main>
