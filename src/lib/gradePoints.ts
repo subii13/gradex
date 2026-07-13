@@ -32,3 +32,17 @@ export function getSGPATrend(semesters: Semester[]) {
     sgpa: calculateSGPA(semester.subjects),
   }))
 }
+export function getGradeDistribution(semesters: Semester[]) {
+  const allSubjects = semesters.flatMap((s) => s.subjects)
+  const counts: Record<Grade, number> = {
+    'S': 0, 'A+': 0, 'A': 0, 'B+': 0, 'B': 0, 'C': 0, 'RA': 0,
+  }
+
+  allSubjects.forEach((subject) => {
+    counts[subject.grade]++
+  })
+
+  return Object.entries(counts)
+    .filter(([, count]) => count > 0)
+    .map(([grade, count]) => ({ grade, count }))
+}
