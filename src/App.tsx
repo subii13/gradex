@@ -7,6 +7,7 @@ import { useLocalStorage } from './hooks/useLocalStorage'
 import { useTheme } from './hooks/useTheme'
 import { calculateCGPA, calculateSGPA } from './lib/gradePoints'
 import type { View, Semester, Subject } from './types/academic'
+import { CGPATrendChart } from './components/dashboard/CGPATrendChart'
 
 function App() {
   const [active, setActive] = useState<View>('dashboard')
@@ -94,6 +95,7 @@ function App() {
                 <SummaryCard label="Current SGPA" value={currentSGPA} />
                 <SummaryCard label="Credits Earned" value={totalCredits} />
               </div>
+              <CGPATrendChart semesters={semesters} />
             </div>
           ) : (
             <div className="flex flex-col gap-4">

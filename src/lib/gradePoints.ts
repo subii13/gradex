@@ -25,3 +25,10 @@ export function calculateSGPA(subjects: Subject[]): number {
 export function calculateCGPA(semesters: Semester[]): number {
   return calculateSGPA(semesters.flatMap(s => s.subjects))
 }
+
+export function getSGPATrend(semesters: Semester[]) {
+  return semesters.map((semester) => ({
+    semester: `Sem ${semester.number}`,
+    sgpa: calculateSGPA(semester.subjects),
+  }))
+}

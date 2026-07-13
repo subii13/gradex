@@ -27,3 +27,4 @@ export function SummaryCard({ label, value, suffix }: SummaryCardProps) {
     </motion.div>
   )
 }
+
